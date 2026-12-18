@@ -1,0 +1,28 @@
+# Инструкция по сборке документа в формате .pdf из исходных файлов .md и изображений .png 
+## Инструменты для сборки
+
+Для сборки pdf требуется установить два компонента:
+
+| Инструмент | Назначение | Установка |
+|---|---|---|
+| Pandoc | конвертирует `dia-guide.md` в HTML-файл | `dnf install pandoc` |
+| WeasyPrint | Python-библиотека. Обрабатывает HTML + CSS и генерирует PDF | `pip3 install weasyprint` |
+
+## Установка инструментов в РЕД ОС
+
+```bash
+sudo dnf install -y pandoc fonts-dejavu-core fontconfig cairo-devel pango-devel freetype-devel
+pip3 install weasyprint
+fc-cache -fv
+```
+
+`fc-cache -fv` обновляет кэш шрифтов в системе, чтобы приложения (в том числе WeasyPrint) "увидели" установленные шрифты.
+
+## Сборка PDF
+
+Находясь в папке с файлами `dia-guide.md` и `style.css`, выполните:
+
+
+```bash
+pandoc dia-guide.md -f markdown --pdf-engine=weasyprint --css=style.css -V lang=ru --toc --toc-depth=3 -o dia-guide.pdf
+```

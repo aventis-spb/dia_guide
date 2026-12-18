@@ -1,0 +1,123 @@
+@page {
+  size: A4;
+  margin: 2cm;
+  @bottom-center { content: counter(page); }
+}
+
+body {
+  font-family: "DejaVu Sans", sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: "DejaVu Sans", sans-serif;
+  color: #1a1a1a;
+}
+
+code, pre {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 9pt;
+  background: #f5f5f5;
+}
+
+pre { padding: 8pt; border-radius: 4pt; white-space: pre-wrap; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10pt 0;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 4pt 8pt;
+  text-align: left;
+}
+th { background: #eee; }
+
+figure { margin: 12pt 0; text-align: center; }
+figcaption { font-size: 9pt; font-style: italic; color: #444; margin-top: 4pt; }
+
+/* ===== Плашка «Обратите внимание» (raw HTML в md) ===== */
+.admonition.warning {
+  border-left: 6pt solid #ffc107;
+  background-color: #fff3cd;
+  padding: 12pt;
+  margin: 12pt 0;
+  border-radius: 4pt;
+  page-break-inside: avoid;
+}
+
+.admonition.warning .admonition-title {
+  font-weight: bold;
+  color: #856404;
+  margin: 0 0 8pt 0;
+}
+
+/* Значок предупреждения — SVG, не зависит от шрифтов */
+.admonition.warning .admonition-title::before {
+  content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14'%3E%3Cpath fill='%23ffc107' stroke='%23533f03' stroke-width='1' d='M12 2L1 21h22L12 2zm0 6l7 12H5l7-12zm0 4l-5 8h10l-5-8zm0 5.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z'/%3E%3C/svg%3E");
+  display: inline-block;
+  vertical-align: -2pt;
+  margin-right: 6pt;
+}
+
+.admonition.warning p {
+  margin: 0;
+  color: #856404;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Стилизация таблиц */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12pt 0;
+  font-size: 10pt; /* Чуть уменьшаем шрифт для компактности */
+  color: #333;
+}
+
+th, td {
+  border: 1px solid #ccc; /* Светло-серые границы */
+  padding: 6pt 8pt;        /* Компактные отступы */
+  text-align: left;
+}
+
+/* Заголовки: жирный, тёмный фон, белый текст */
+th {
+  background-color: #eee;
+  color: #1a1a1a;
+  font-weight: bold;
+}
+
+/* Чередование фона строк (зебра) */
+tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* При наведении (опционально, для интерактивности в HTML) */
+tr:hover {
+  background-color: #eef2f7;
+}
+
+/* Моноширинный шрифт для ячеек с командами */
+td:first-child code,
+td:first-child pre {
+  font-family: "DejaVu Sans Mono", monospace;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
